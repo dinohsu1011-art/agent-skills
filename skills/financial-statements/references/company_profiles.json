@@ -1,0 +1,1588 @@
+{
+  "AAPL": {
+    "cik": "0000320193",
+    "name": "Apple Inc.",
+    "fiscal_year_end_month": 9,
+    "fiscal_year_end_label": "September",
+    "q4_reporting": "derive_from_annual",
+    "quarter_map": {
+      "Q1": {
+        "months": "Oct-Dec",
+        "typical_report_month": "January"
+      },
+      "Q2": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q3": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q4": {
+        "months": "Jul-Sep",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~October/November"
+      }
+    },
+    "is_labels": {
+      "products_revenue": "Products",
+      "services_revenue": "Services",
+      "total_revenue": "Total net sales",
+      "products_cogs": "Products",
+      "services_cogs": "Services",
+      "total_cogs": "Total cost of sales",
+      "gross_profit": "Gross margin",
+      "rd": "Research and development",
+      "sga": "Selling, general and administrative",
+      "total_opex": "Total operating expenses",
+      "operating_income": "Operating income",
+      "other_income": "Other income/(expense), net",
+      "pretax_income": "Income before provision for income taxes",
+      "income_tax": "Provision for income taxes",
+      "net_income": "Net income",
+      "eps_basic": "Basic",
+      "eps_diluted": "Diluted",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "st_investments": "Short-term marketable securities",
+      "accounts_receivable": "Accounts receivable, net",
+      "vendor_receivable": "Vendor non-trade receivables",
+      "inventory": "Inventories",
+      "other_current_assets": "Other current assets",
+      "total_current_assets": "Total current assets",
+      "lt_investments": "Long-term marketable securities",
+      "ppe": "Property, plant and equipment, net",
+      "other_noncurrent_assets": "Other non-current assets",
+      "total_noncurrent_assets": "Total non-current assets",
+      "total_assets": "Total assets",
+      "accounts_payable": "Accounts payable",
+      "other_current_liabilities": "Other current liabilities",
+      "deferred_revenue": "Deferred revenue",
+      "commercial_paper": "Commercial paper",
+      "current_term_debt": "Term debt",
+      "total_current_liabilities": "Total current liabilities",
+      "lt_term_debt": "Term debt",
+      "other_noncurrent_liabilities": "Other non-current liabilities",
+      "total_noncurrent_liabilities": "Total non-current liabilities",
+      "total_liabilities": "Total liabilities",
+      "retained_earnings": "Retained earnings/(Accumulated deficit)",
+      "aoci": "Accumulated other comprehensive income/(loss)",
+      "total_equity": "Total shareholders' equity",
+      "total_liabilities_equity": "Total liabilities and shareholders' equity"
+    },
+    "segment_keywords": {
+      "product": [
+        "iPhone",
+        "Mac",
+        "iPad",
+        "Wearables, Home and Accessories",
+        "Services"
+      ],
+      "geographic": [
+        "Americas",
+        "Europe",
+        "Greater China",
+        "Japan",
+        "Rest of Asia Pacific"
+      ]
+    },
+    "segment_identification": {
+      "product_table_markers": [
+        "iPhone",
+        "Mac",
+        "iPad"
+      ],
+      "geo_table_markers": [
+        "Americas",
+        "Greater China"
+      ]
+    },
+    "backlog": {
+      "reported": false,
+      "notes": "Apple is a consumer tech company and does not report backlog or remaining performance obligations"
+    },
+    "parsing_notes": [
+      "10-K segment table has interspersed change % columns \u2014 use cleanFYSeg() to extract positions 0, 2, 4",
+      "BS row order changes between filings: 'Inventories' and 'Vendor non-trade receivables' swap in older filings",
+      "Services footnoted as '(1)' in 10-K segment table \u2014 label reads 'Services (1)' not 'Services'",
+      "10-K Services (1) value in segment table differs from IS Services Revenue by ~1% due to annual reclassification",
+      "Shares outstanding reported in thousands in filing but stored in units \u2014 divide by 1000 for display"
+    ],
+    "last_extracted": "2026-03-26",
+    "last_extraction_range": "Q1 2023 to Q1 2026",
+    "verified_benchmarks": {
+      "FY2023_revenue": 383285,
+      "FY2024_revenue": 391035,
+      "FY2025_revenue": 416161
+    }
+  },
+  "PWR": {
+    "cik": "0001050915",
+    "name": "Quanta Services, Inc.",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "units": "thousands",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "November"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "revenue": "Revenues",
+      "cogs": "Cost of services",
+      "gross_profit": "Gross profit",
+      "equity_earnings": "Equity in earnings of unconsolidated affiliates",
+      "sga": "Selling, general and administrative",
+      "amortization": "Amortization of intangible assets",
+      "operating_income": "Operating income",
+      "pretax_income": "Income before income taxes",
+      "income_tax": "Provision for income taxes",
+      "net_income_total": "Net income",
+      "nci": "Net income attributable to non-controlling interests",
+      "net_income": "Net income attributable to common stock",
+      "eps_basic": "Basic",
+      "eps_diluted": "Diluted",
+      "shares_basic": "Weighted average shares - Basic",
+      "shares_diluted": "Weighted average shares - Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "accounts_receivable": "Accounts receivable, net",
+      "contract_assets": "Contract assets",
+      "inventory": "Inventories",
+      "total_current_assets": "Total current assets",
+      "ppe": "Property, plant and equipment, net",
+      "goodwill": "Goodwill",
+      "total_assets": "Total assets",
+      "total_current_liabilities": "Total current liabilities",
+      "long_term_debt": "Long-term debt, net of current maturities",
+      "total_equity": "Total stockholders' equity",
+      "total_liabilities_equity": "Total liabilities and stockholders' equity"
+    },
+    "segment_keywords": {
+      "revenue": {
+        "2023_2024": [
+          "Electric Power Infrastructure Solutions",
+          "Renewable Energy Infrastructure Solutions",
+          "Underground Utility and Infrastructure Solutions"
+        ],
+        "2025_onwards": [
+          "Electric",
+          "Underground and Infrastructure"
+        ]
+      },
+      "note": "Renewable Energy merged into Electric starting 2025. 10-K restates prior years to 2-segment."
+    },
+    "segment_identification": {
+      "table_markers": [
+        "Electric",
+        "Underground",
+        "Consolidated revenues"
+      ],
+      "segment_change": {
+        "from": "3 segments (Electric Power, Renewable Energy, Underground Utility)",
+        "to": "2 segments (Electric, Underground and Infrastructure)",
+        "effective": "FY2025 (10-K restated prior years)"
+      }
+    },
+    "backlog": {
+      "reported": true,
+      "location": "MD&A table",
+      "search_terms": [
+        "Remaining performance obligations",
+        "Backlog",
+        "12 Month",
+        "Total"
+      ],
+      "categories": [
+        "Remaining performance obligations",
+        "Estimated orders under MSAs",
+        "Backlog"
+      ],
+      "sub_columns": [
+        "12 Month",
+        "Total"
+      ],
+      "by_segment": true,
+      "notes": "Backlog = RPO + estimated MSA orders. Reported by segment with 12-month and total horizons. Point-in-time figure at end of each quarter."
+    },
+    "ebitda": {
+      "reported": true,
+      "location": "MD&A non-GAAP section",
+      "table_markers": [
+        "EBITDA",
+        "Net income",
+        "Depreciation"
+      ],
+      "adjusted_items": [
+        "Non-cash stock-based compensation",
+        "Acquisition and integration costs",
+        "Equity in losses of non-integral affiliates",
+        "Gain/loss on sale of investments",
+        "Foreign currency translation",
+        "Fair value of contingent consideration"
+      ],
+      "notes": "Full EBITDA and Adjusted EBITDA reconciliation from NI. Table found in both 10-Q and 10-K. Q2/Q3 tables have 4 columns (q+ytd), use index[0] for quarterly."
+    },
+    "parsing_notes": [
+      "10-K segment table has interspersed change % columns \u2014 extract numeric values skipping percentages",
+      "Q2/Q3 10-Q filings have 4 value columns (quarterly + YTD) \u2014 use .slice(0,2) for quarterly only",
+      "Q1_2023 and Q1_2024 10-Q do not report Tax line separately \u2014 derive Tax = PreT - NITot",
+      "PWR has NCI (non-controlling interest) \u2014 use NI attributable line, not total NI",
+      "BS in 10-Q compares to prior FY-end, not prior quarter \u2014 second column is always Dec 31 prior year",
+      "Segment structure changed in 2025: Renewable merged into Electric. 10-K restates but 10-Qs show original segments",
+      "All figures in thousands ($000s)",
+      "PPE and TLE missing from some older 10-Q BS extractions \u2014 may need targeted label search",
+      "EPS and Shares FY values must be hardcoded from 10-K, not summed from quarterly values"
+    ],
+    "last_extracted": "2026-03-26",
+    "last_extraction_range": "Q1 2023 to Q4 2025",
+    "verified_benchmarks": {
+      "FY2023_revenue": 20882206,
+      "FY2024_revenue": 23672795,
+      "FY2025_revenue": 28479697,
+      "FY2025_total_backlog": 43976408,
+      "FY2025_ebitda": 2560056,
+      "FY2025_adj_ebitda": 2876282
+    }
+  },
+  "AME": {
+    "cik": "0001037868",
+    "name": "AMETEK, Inc.",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "units": "thousands",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "November"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "revenue": "Net sales",
+      "cogs": "Cost of sales",
+      "gross_profit": "Gross profit",
+      "sga": "Selling, general and administrative",
+      "total_opex": "Total operating expenses",
+      "operating_income": "Operating income",
+      "interest_expense": "Interest expense",
+      "other_income": "Other income (expense), net",
+      "pretax_income": "Income before income taxes",
+      "income_tax": "Provision for income taxes",
+      "net_income": "Net income",
+      "eps_basic": "Basic earnings per share",
+      "eps_diluted": "Diluted earnings per share",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "accounts_receivable": "Accounts receivable, net",
+      "inventory": "Inventories, net",
+      "other_current_assets": "Other current assets",
+      "total_current_assets": "Total current assets",
+      "ppe": "Property, plant and equipment, net",
+      "goodwill": "Goodwill",
+      "other_intangibles": "Other intangibles, net",
+      "other_noncurrent_assets": "Other assets",
+      "total_assets": "Total assets",
+      "short_term_borrowings": "Short-term borrowings",
+      "current_long_term_debt": "Current portion of long-term debt",
+      "accounts_payable": "Accounts payable",
+      "accrued_liabilities": "Accrued liabilities and other",
+      "total_current_liabilities": "Total current liabilities",
+      "long_term_debt": "Long-term debt, net",
+      "deferred_tax": "Deferred income taxes",
+      "other_noncurrent_liabilities": "Other long-term liabilities",
+      "total_liabilities": "Total liabilities",
+      "total_equity": "Total stockholders' equity",
+      "total_liabilities_equity": "Total liabilities and stockholders' equity"
+    },
+    "segment_keywords": {
+      "operating": [
+        "EIG",
+        "EMG"
+      ],
+      "full_names": [
+        "Electronic Instruments Group",
+        "Electromechanical Group"
+      ],
+      "note": "2023-2024 10-Qs use row-based format (full segment names as row labels). 2025 10-Qs and 10-K use column-based format (EIG/EMG as column headers)."
+    },
+    "segment_identification": {
+      "table_markers": [
+        "EIG",
+        "EMG",
+        "Electronic Instruments",
+        "Electromechanical"
+      ],
+      "format_change": {
+        "from": "Row-based (segment names as row labels with value columns)",
+        "to": "Column-based (EIG/EMG as column headers)",
+        "effective": "2025 filings",
+        "detection": "Check header for EIG\\s*EMG pattern; if found = column-based, else row-based"
+      }
+    },
+    "backlog": {
+      "reported": false,
+      "notes": "AMETEK does not report backlog or remaining performance obligations"
+    },
+    "ebitda": {
+      "reported": true,
+      "location": "10-K MD&A only",
+      "units": "millions",
+      "table_markers": [
+        "EBITDA",
+        "Net income",
+        "Depreciation"
+      ],
+      "adjusted_items": [],
+      "notes": "EBITDA reconciliation in 10-K MD&A table (table index ~11). In MILLIONS, not thousands like IS/BS. No Adjusted EBITDA reported. Not available in 10-Qs \u2014 annual only."
+    },
+    "parsing_notes": [
+      "Segment OI tables changed format between 2024 and 2025 \u2014 auto-detect row-based vs column-based",
+      "EBITDA in 10-K MD&A is in MILLIONS while IS/BS are in thousands \u2014 apply *1000 conversion for margin calcs",
+      "EBITDA only available annually from 10-K, not in 10-Qs",
+      "Segment D&A reported in Notes section by segment (EIG/EMG)",
+      "Corporate expenses not broken out in segment tables for 2025 \u2014 derive as OI_total - EIG_OI - EMG_OI",
+      "10-K segment table may have interspersed change % columns in some years",
+      "EPS and Shares FY values must be hardcoded from 10-K, not summed from quarterly values",
+      "All IS/BS figures in thousands ($000s)"
+    ],
+    "last_extracted": "2026-03-26",
+    "last_extraction_range": "Q1 2023 to Q4 2025",
+    "verified_benchmarks": {
+      "FY2023_revenue": 6597040,
+      "FY2024_revenue": 6941610,
+      "FY2025_revenue": 7401116,
+      "FY2025_eig_revenue": 4919100,
+      "FY2025_emg_revenue": 2482016,
+      "FY2025_eig_oi": 1447057,
+      "FY2025_emg_oi": 578938,
+      "FY2025_total_seg_oi": 2025995,
+      "FY2025_corporate_expenses": -115678,
+      "FY2025_consolidated_oi": 1910317,
+      "FY2024_eig_oi": 1428409,
+      "FY2024_emg_oi": 456501,
+      "FY2024_total_seg_oi": 1884910,
+      "FY2024_corporate_expenses": -105348,
+      "FY2024_consolidated_oi": 1779562,
+      "FY2025_ebitda_millions": 2296.9
+    }
+  },
+  "EME": {
+    "cik": "0000105634",
+    "name": "EMCOR Group, Inc.",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "units": "thousands",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "April"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "July"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "October"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "revenue": "Revenues",
+      "cogs": "Cost of revenues",
+      "gross_profit": "Gross profit",
+      "sga": "Selling, general and administrative expenses",
+      "operating_income": "Operating income",
+      "interest_expense": "Interest expense",
+      "other_income": "Other income (expense)",
+      "pretax_income": "Income before income taxes",
+      "income_tax": "Income tax expense",
+      "net_income": "Net income attributable to EMCOR Group, Inc.",
+      "eps_basic": "Basic",
+      "eps_diluted": "Diluted",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "accounts_receivable": "Accounts receivable, net",
+      "contract_assets": "Contract assets",
+      "other_current_assets": "Other current assets",
+      "total_current_assets": "Total current assets",
+      "ppe": "Property, plant, and equipment, net",
+      "goodwill": "Goodwill",
+      "intangibles": "Identifiable intangible assets, net",
+      "total_assets": "Total assets",
+      "accounts_payable": "Accounts payable",
+      "total_current_liabilities": "Total current liabilities",
+      "total_liabilities": "Total liabilities",
+      "retained_earnings": "Retained earnings",
+      "total_equity": "Total stockholders' equity",
+      "total_liabilities_equity": "Total liabilities and equity"
+    },
+    "segment_keywords": {
+      "operating": [
+        "United States electrical construction and facilities services",
+        "United States mechanical construction and facilities services",
+        "United States building services",
+        "United States industrial services",
+        "United Kingdom building services"
+      ],
+      "short_names": [
+        "Electrical",
+        "Mechanical",
+        "Building Services",
+        "Industrial",
+        "UK Building"
+      ],
+      "note": "UK operations sold Dec 1, 2025 \u2014 exclude from forward estimates"
+    },
+    "segment_identification": {
+      "CRITICAL_table_source": "ALWAYS use 'Revenues from unrelated entities' table, NOT 'Total revenues' table. EME reports two segment revenue tables in each 10-Q: (1) 'Revenues from unrelated entities' = external revenue only, sums exactly to consolidated IS revenue; (2) 'Total revenues' = gross including intersegment, with 'Less intersegment revenues' deduction. Table (2) has higher individual segment values that do NOT sum to IS revenue without the elimination row. Using table (1) avoids intersegment complications entirely.",
+      "table_detection": "Search for table containing 'unrelated' AND 'lectrical'. Parse rows between 'unrelated entit' header and 'Total revenues:' section break. Match by label: 'electrical' -> elec, 'mechanical' -> mech, 'building serv' (not 'kingdom') -> bldg, 'industrial' -> ind, 'kingdom' -> uk.",
+      "10k_table": "10-K segment table also uses 'Revenues from unrelated entities' basis. Contains FY current and FY prior year. Use for Q4 derivation: Q4 = FY_10K - Q1 - Q2 - Q3."
+    },
+    "backlog": {
+      "reported": true,
+      "location": "inline_text",
+      "search_terms": [
+        "remaining performance obligations",
+        "RPO"
+      ],
+      "notes": "RPO reported in Notes to Financial Statements. $12.61B as of Q3 2025."
+    },
+    "ebitda": {
+      "reported": false,
+      "notes": "EMCOR does not prominently report EBITDA in filings. Use P/E valuation."
+    },
+    "parsing_notes": [
+      "CRITICAL: Two segment revenue tables exist in each 10-Q \u2014 ALWAYS extract from 'Revenues from unrelated entities', NEVER from 'Total revenues'. The 'Total revenues' table includes intersegment amounts that cause segment totals to exceed IS revenue by 1-3%.",
+      "5 reportable segments: Electrical (~30% of rev), Mechanical (~42%), Building Services (~18%), Industrial (~7%), UK Building (~3%)",
+      "UK operations sold Dec 1, 2025 \u2014 exclude from forward estimates",
+      "BS extracted via XBRL companyfacts API (CIK0000105634) \u2014 more reliable than HTML parsing for EME",
+      "Total Equity in workbook computed as Total Assets - Total Liabilities to include small NCI (~$700-$2000)",
+      "IS 'Other Income' row captures all below-OI items (pension, interest net, UK gain, impairment) as a single line. Interest Expense row = 0. Formula: PreTax = OI + Other.",
+      "FY2023 NI has $335 noncontrolling interest not captured by PreTax-Tax formula (immaterial, 0.05%)",
+      "Q1 2023 10-Q accession: 0000105634-23-000013 (NOT -000022)",
+      "EPS and Shares FY values must be hardcoded from 10-K, not summed from quarterly values",
+      "All IS/BS figures in thousands ($000s)"
+    ],
+    "last_extracted": "2026-03-27",
+    "last_extraction_range": "Q1 2023 to Q4 2025",
+    "verified_benchmarks": {
+      "FY2023_revenue": 12582873,
+      "FY2024_revenue": 14566116,
+      "FY2025_revenue": 16986422,
+      "FY2023_ni": 632994,
+      "FY2024_ni": 1007145,
+      "FY2025_ni": 1272817,
+      "FY2025_diluted_eps": 28.19,
+      "FY2025_total_assets": 9291399
+    }
+  },
+  "EMR": {
+    "cik": "0000032604",
+    "name": "Emerson Electric Co.",
+    "fiscal_year_end_month": 9,
+    "fiscal_year_end_label": "September",
+    "q4_reporting": "derive_from_annual",
+    "units": "millions",
+    "quarter_map": {
+      "Q1": {
+        "months": "Oct-Dec",
+        "typical_report_month": "February"
+      },
+      "Q2": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q3": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q4": {
+        "months": "Jul-Sep",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~November"
+      }
+    },
+    "is_labels": {
+      "revenue": "Net sales",
+      "cogs": "Cost of sales",
+      "sga": "Selling, general and administrative expenses",
+      "other_deductions": "Other deductions, net",
+      "interest_expense": "Interest expense, net of interest income",
+      "interest_related_party": "Interest income from related party",
+      "gain_subordinated": "Gain on subordinated interest",
+      "loss_copeland_note": "Loss on Copeland note receivable",
+      "pretax_income": "Earnings from continuing operations before income taxes",
+      "income_tax": "Income taxes",
+      "net_income_cont": "Earnings from continuing operations",
+      "net_income_total": "Net earnings",
+      "nci": "Less: Noncontrolling interests in earnings of subsidiaries",
+      "eps_basic": "Basic earnings per common share",
+      "eps_diluted": "Diluted earnings per common share",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and equivalents",
+      "receivables": "Receivables, net",
+      "inventory": "Inventories",
+      "total_current_assets": "Total current assets",
+      "ppe": "Property, plant and equipment, net",
+      "goodwill": "Goodwill",
+      "intangibles": "Other intangible assets",
+      "total_assets": "Total assets",
+      "st_debt": "Short-term borrowings and current maturities of long-term debt",
+      "accounts_payable": "Accounts payable",
+      "total_current_liabilities": "Total current liabilities",
+      "long_term_debt": "Long-term debt",
+      "retained_earnings": "Retained earnings",
+      "total_equity": "Total equity",
+      "total_liabilities_equity": "Total liabilities and equity"
+    },
+    "segment_keywords": {
+      "operating": [
+        "Intelligent Devices",
+        "Software and Control"
+      ],
+      "note": "EMR reorganized segments in FY2024 after NI acquisition. Prior to FY2024: Automation Solutions (now split into Intelligent Devices + Software & Control)."
+    },
+    "backlog": {
+      "reported": true,
+      "location": "table_mda",
+      "search_terms": [
+        "Remaining performance obligations",
+        "backlog"
+      ],
+      "notes": "EMR reports RPO in 10-K and 10-Q filings. Quarterly RPO not always in a clean table."
+    },
+    "ebitda": {
+      "reported": false,
+      "notes": "EMR does not prominently report EBITDA in filings. Use P/E valuation."
+    },
+    "parsing_notes": [
+      "Copeland (climate technologies) separated May 2023 - classified as discontinued operations",
+      "National Instruments (NI) acquired October 2023 - $13B+ goodwill added in Q1 FY2024",
+      "10-Q column order: [prior year, current year, prior YTD, current YTD] (NOT current-first)",
+      "10-K column order: [oldest, middle, newest] for 3-year presentation",
+      "BS in 10-Q: [prior FY-end, current quarter-end]",
+      "FY2024+ filings have 'Interest income from related party' as separate line (Copeland note receivable)",
+      "FY2024+ filings have 'Gain on subordinated interest' line (Copeland-related)",
+      "Q1 FY2026 10-Q no longer has continuing/discontinued split (Copeland fully separated)",
+      "Q1 FY2026 uses 'Earnings before income taxes' and 'Net earnings' instead of 'continuing operations' labels",
+      "XBRL companyfacts API unreliable for EMR - annual values wrong, BS mostly null. Use direct HTML parsing.",
+      "All figures in millions ($M)",
+      "EPS and Shares FY values must be hardcoded from 10-K, not summed from quarterly values",
+      "Other deductions, net includes restructuring, amortization of intangibles, impairments, and transaction costs"
+    ],
+    "last_extracted": "2026-03-27",
+    "last_extraction_range": "Q1 FY2023 to Q1 FY2026",
+    "verified_benchmarks": {
+      "FY2023_revenue": 15165,
+      "FY2024_revenue": 17492,
+      "FY2025_revenue": 18016,
+      "FY2023_ni_cont": 2261,
+      "FY2024_ni_cont": 1605,
+      "FY2025_ni_cont": 2238,
+      "FY2025_diluted_eps_cont": 4.03
+    }
+  },
+  "ETN": {
+    "cik": "0001551182",
+    "name": "Eaton Corp plc",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "units": "millions",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "November"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "revenue": "Net sales",
+      "cogs": "Cost of products sold",
+      "sga": "Selling and administrative expense",
+      "rd": "Research and development expense",
+      "interest": "Interest expense - net",
+      "other": "Other expense (income) - net",
+      "pretax_income": "Income before income taxes",
+      "income_tax": "Income tax expense",
+      "net_income_total": "Net income",
+      "nci": "Less net income for noncontrolling interests",
+      "net_income": "Net income attributable to Eaton ordinary shareholders",
+      "eps_diluted": "Diluted",
+      "eps_basic": "Basic",
+      "shares_diluted": "Diluted",
+      "shares_basic": "Basic"
+    },
+    "bs_labels": {
+      "cash": "Cash",
+      "st_investments": "Short-term investments",
+      "accounts_receivable": "Accounts receivable - net",
+      "inventory": "Inventory",
+      "total_current_assets": "Total current assets",
+      "ppe": "Net property, plant and equipment",
+      "goodwill": "Goodwill",
+      "other_intangibles": "Other intangible assets",
+      "total_assets": "Total assets",
+      "short_term_debt": "Short-term debt",
+      "current_long_term_debt": "Current portion of long-term debt",
+      "accounts_payable": "Accounts payable",
+      "total_current_liabilities": "Total current liabilities",
+      "long_term_debt": "Long-term debt",
+      "total_equity": "Total equity",
+      "total_liabilities_equity": "Total liabilities and shareholders' equity"
+    },
+    "segment_keywords": {
+      "operating": [
+        "Electrical Americas",
+        "Electrical Global",
+        "Aerospace",
+        "Vehicle",
+        "eMobility"
+      ],
+      "note": "5 reportable segments. Electrical Americas and Electrical Global each break out Products vs Systems. Aerospace breaks out OEM/Aftermarket/Industrial. Vehicle breaks out Commercial/Passenger."
+    },
+    "segment_identification": {
+      "table_markers": [
+        "Electrical Americas",
+        "Aerospace",
+        "Total net sales"
+      ],
+      "oi_table_location": "Notes to Financial Statements, segment info note. Table contains Net sales, Other segment items, and Segment operating profit sections.",
+      "oi_table_index_10k": 89
+    },
+    "backlog": {
+      "reported": false,
+      "notes": "Eaton does not prominently report backlog or RPO in standard filings"
+    },
+    "ebitda": {
+      "reported": false,
+      "notes": "Eaton does not prominently report EBITDA in filings. Use P/E valuation."
+    },
+    "parsing_notes": [
+      "IS EPS and Shares both use 'Diluted'/'Basic' labels \u2014 first occurrence = EPS, second = shares",
+      "10-Q Q2/Q3 filings have 4 value columns (quarter + YTD) \u2014 use index 0 for current quarter",
+      "10-K IS has 3 columns: 2025, 2024, 2023 (newest to oldest)",
+      "10-K BS has 2 columns: current FY-end and prior FY-end",
+      "10-K segment table (idx 89) has revenue, other segment items, and OI in one table",
+      "BS 'Total equity' includes NCI (~$30-40M). 'Eaton ordinary shareholders equity' excludes NCI.",
+      "Segment OI only available annually from 10-K segment notes \u2014 not in 10-Q IS",
+      "All figures in millions ($M)",
+      "EPS and Shares FY values must be hardcoded from 10-K, not summed from quarterly values"
+    ],
+    "last_extracted": "2026-03-27",
+    "last_extraction_range": "Q1 2023 to Q4 2025",
+    "verified_benchmarks": {
+      "FY2023_revenue": 23196,
+      "FY2024_revenue": 24878,
+      "FY2025_revenue": 27448,
+      "FY2023_ni": 3218,
+      "FY2024_ni": 3794,
+      "FY2025_ni": 4087,
+      "FY2025_diluted_eps": 10.45,
+      "FY2025_total_assets": 41251
+    }
+  },
+  "NKE": {
+    "cik": "0000320187",
+    "name": "NIKE, Inc.",
+    "fiscal_year_end_month": 5,
+    "fiscal_year_end_label": "May",
+    "q4_reporting": "derive_from_annual",
+    "units": "millions",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jun-Aug",
+        "typical_report_month": "October"
+      },
+      "Q2": {
+        "months": "Sep-Nov",
+        "typical_report_month": "January"
+      },
+      "Q3": {
+        "months": "Dec-Feb",
+        "typical_report_month": "April"
+      },
+      "Q4": {
+        "months": "Mar-May",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~July"
+      }
+    },
+    "is_labels": {
+      "revenue": "Revenues",
+      "cogs": "Cost of sales",
+      "gross_profit": "Gross profit",
+      "demand_creation": "Demand creation expense",
+      "operating_overhead": "Operating overhead expense",
+      "total_sga": "Total selling and administrative expense",
+      "interest": "Interest (income) expense, net",
+      "other": "Other (income) expense, net",
+      "pretax_income": "Income before income taxes",
+      "income_tax": "Income tax expense",
+      "net_income": "NET INCOME",
+      "eps_basic": "Basic",
+      "eps_diluted": "Diluted",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and equivalents",
+      "st_inv": "Short-term investments",
+      "ar": "Accounts receivable, net",
+      "inv": "Inventories",
+      "prepaid": "Prepaid expenses and other current assets",
+      "tca": "Total current assets",
+      "ppe": "Property, plant and equipment, net",
+      "rou": "Operating lease right-of-use assets, net",
+      "intangibles": "Identifiable intangible assets, net",
+      "goodwill": "Goodwill",
+      "deferred_assets": "Deferred income taxes and other assets",
+      "total_assets": "TOTAL ASSETS",
+      "current_ltd": "Current portion of long-term debt",
+      "notes_payable": "Notes payable",
+      "ap": "Accounts payable",
+      "current_lease": "Current portion of operating lease liabilities",
+      "accrued": "Accrued liabilities",
+      "tax_payable": "Income taxes payable",
+      "tcl": "Total current liabilities",
+      "ltd": "Long-term debt",
+      "lease_lt": "Operating lease liabilities",
+      "deferred_liab": "Deferred income taxes and other liabilities",
+      "total_equity": "Total shareholders' equity",
+      "total_le": "Total liabilities and shareholders' equity"
+    },
+    "segment_keywords": {
+      "product": [
+        "Footwear",
+        "Apparel",
+        "Equipment",
+        "Other"
+      ],
+      "geographic": [
+        "North America",
+        "Europe, Middle East & Africa",
+        "Greater China",
+        "Asia Pacific & Latin America"
+      ],
+      "operating_segments": [
+        "North America",
+        "EMEA",
+        "Greater China",
+        "APAC & Latin America",
+        "Global Brand Divisions",
+        "Converse",
+        "Corporate"
+      ],
+      "channel": [
+        "Sales to Wholesale Customers",
+        "Sales through Direct to Consumer"
+      ]
+    },
+    "segment_identification": {
+      "table_format": "cross_tab",
+      "table_markers": [
+        "Footwear",
+        "TOTAL REVENUES"
+      ],
+      "cross_tab_structure": "Product rows (Footwear/Apparel/Equipment/Other) x Geography columns (NA/EMEA/GC/APAC/GBD/NIKE Brand/Converse/Corporate/Total)",
+      "10q_tables": "Q1: 7 tables (2 quarterly x product + channel + geo), Q2/Q3: 9 tables (4 period x product + channel + geo). seg[0] = current quarter, seg[1] = prior year quarter.",
+      "10k_tables": "8 tables. seg[0-4] = individual geographies (NA/EMEA/GC/APAC/Converse) with 3-year + change%. seg[5-7] = consolidated cross-tabs for current/prior/2yr-ago FY. Use seg[5] for current FY consolidated data.",
+      "product_total_extraction": "Last value in each product row = Total column (across all geographies)",
+      "geo_extraction": "TOTAL REVENUES row values: [NA, EMEA, GC, APAC, GBD, NIKE Brand, Converse, Corporate, Total]"
+    },
+    "backlog": {
+      "reported": false,
+      "notes": "Nike does not report backlog or remaining performance obligations"
+    },
+    "ebitda": {
+      "reported": false,
+      "notes": "Nike does not prominently report EBITDA reconciliation in filings. Use P/E valuation."
+    },
+    "parsing_notes": [
+      "10-K IS table (table ~13) has interspersed change%: [FY_current, FY_prior, change%, FY_2yr, change%]. Interest/Other rows have only 3 values (no change%).",
+      "10-K EPS/Shares NOT in main IS table \u2014 found in a separate duplicate IS table (table ~32) without change%. Search for 'earnings per common share' with numeric Basic/Diluted values.",
+      "10-K segment tables: seg[0-4] = individual geographies, seg[5-7] = consolidated cross-tabs. Use seg[5] for current FY, seg[6] for prior FY, seg[7] for 2yr ago.",
+      "SGA breakdown: Nike uses 'Demand creation expense' + 'Operating overhead expense' instead of standard SGA line.",
+      "Some 10-Q filings lack 'Current portion of long-term debt' BS entry \u2014 check if present before extraction.",
+      "Nike reports 'Interest (income) expense, net' \u2014 negative means net interest income.",
+      "EPS and Shares FY values must be hardcoded from 10-K, not summed from quarterly values.",
+      "All figures in millions ($M)."
+    ],
+    "last_extracted": "2026-03-28",
+    "last_extraction_range": "Q3 FY2023 to Q2 FY2026",
+    "verified_benchmarks": {
+      "FY2022_revenue": 46710,
+      "FY2023_revenue": 51217,
+      "FY2024_revenue": 51362,
+      "FY2025_revenue": 46309,
+      "FY2022_ni": 6046,
+      "FY2023_ni": 5070,
+      "FY2024_ni": 5700,
+      "FY2025_ni": 3219,
+      "FY2025_diluted_eps": 2.16,
+      "FY2024_diluted_eps": 3.73,
+      "FY2022_total_assets": 40321,
+      "FY2025_total_assets": 36579
+    }
+  },
+  "CEG": {
+    "cik": "0001868275",
+    "name": "Constellation Energy Corp",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "units": "millions",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "November"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "revenue": "Operating revenues",
+      "cogs": "Purchased power and fuel",
+      "om": "Operating and maintenance",
+      "da": "Depreciation and amortization",
+      "tax_other": "Taxes other than income taxes",
+      "total_opex": "Total operating expenses",
+      "gain_sale": "Gain (loss) on sales of assets and businesses",
+      "operating_income": "Operating income (loss)",
+      "interest_expense": "Interest expense, net",
+      "other_net": "Other, net",
+      "total_other": "Total other income and (deductions)",
+      "pretax_income": "Income (loss) before income taxes",
+      "income_tax": "Income tax (benefit) expense",
+      "equity_income": "Equity in income (losses) of unconsolidated affiliates",
+      "net_income": "Net income (loss)",
+      "nci": "Net income (loss) attributable to noncontrolling interests",
+      "net_income_common": "Net income (loss) attributable to common shareholders",
+      "eps_basic": "Basic",
+      "eps_diluted": "Diluted",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "total_current_assets": "Total current assets",
+      "ppe": "Property, plant, and equipment",
+      "total_assets": "Total assets(a)",
+      "total_current_liabilities": "Total current liabilities",
+      "long_term_debt": "Long-term debt",
+      "total_liabilities": "Total liabilities(a)",
+      "total_shareholders_equity": "Total shareholders' equity",
+      "total_equity": "Total equity",
+      "total_liabilities_equity": "Total liabilities and shareholders' equity"
+    },
+    "segment_keywords": {
+      "operating": [
+        "Mid-Atlantic",
+        "Midwest",
+        "New York",
+        "ERCOT",
+        "Other Power Regions"
+      ],
+      "note": "5 reportable segments for Power revenues. 'Other' includes natural gas revenues, other revenues, and mark-to-market gains/losses. 10-K shows Other and Unrealized separately; 10-Q combines as Other(b)."
+    },
+    "segment_identification": {
+      "table_markers": [
+        "Mid-Atlantic",
+        "Midwest",
+        "ERCOT",
+        "Total Operating revenues"
+      ],
+      "10q_format": "5-column (Contracts, Other, Total Operating Rev, Purchased Power, Total RNF). Use index 2 for Total Operating revenues. Q2/Q3 10-Qs have multiple periods in one table.",
+      "10q_prior_format": "2023 and 2024 10-Qs use different column headers (Total, Intersegment, Total Revenues). Use last column (Total Revenues, index 4) for segment values.",
+      "10k_format": "MD&A table with 2 years + $ Change and % Change. Use indices 0 and 1 for current and prior FY.",
+      "segment_change": {
+        "note": "2023 10-Qs break out Electric/Gas/Other separately. 2025 10-Qs combine all revenue types per region. Regional values are Power/Electric only across all years."
+      }
+    },
+    "adjusted_eps": {
+      "reported": true,
+      "label": "Adjusted (non-GAAP) Operating Earnings",
+      "location": "MD&A section, separate table from GAAP IS",
+      "10k_table_idx": 46,
+      "format": "4 values per row: [amount_current, eps_current, amount_prior, eps_prior]",
+      "notes": "FY2025: $9.39/share, FY2024: $8.67/share. Adjustments include unrealized fair value, plant retirements, decommissioning, pension, acquisition costs, environmental, separation costs, ERP, tax adjustments, NCI."
+    },
+    "backlog": {
+      "reported": false,
+      "notes": "Constellation Energy does not report backlog or remaining performance obligations"
+    },
+    "ebitda": {
+      "reported": false,
+      "notes": "Constellation Energy does not report EBITDA reconciliation in filings"
+    },
+    "parsing_notes": [
+      "CEG is a combined registrant (Constellation Energy Corp + Constellation Energy Generation LLC). 10-K GAAP IS has separate 'from affiliates' rows for COGS and O&M. The MD&A IS table shows consolidated totals without affiliate splits.",
+      "10-K has TWO IS tables: MD&A comparison (table ~47, 2 years + $ Change) and GAAP financial statement (table ~72, 3 years including comprehensive income + EPS at bottom)",
+      "BS split across 2 tables: Assets table and Liabilities/Equity table. Total assets labeled 'Total assets(a)' with footnote.",
+      "10-Q IS table includes comprehensive income AND EPS sections in one combined table. Use phase detection: 'is' \u2192 'comp' \u2192 'shares' \u2192 'eps'.",
+      "Gain (loss) on sales of assets appears between TotOpex and OI in some periods (FY2024: $71M, Q3 2024: $2M, Q1 2023: ~$26M). Not present in all quarters.",
+      "Equity in income of unconsolidated affiliates is a small item (-$1 to -$13M annually) appearing after Tax in 10-K. Not always separate in 10-Qs.",
+      "FY2022 was a loss year (NI=-$167M, EPS=-$0.49) due to large mark-to-market losses in Other,net.",
+      "Segment format changed: 2023 10-Qs show Electric by region + separate Gas/Other. 2024+ 10-Qs show total by region. Regional values are Power-only across all years.",
+      "Q2/Q3 10-Q segment tables have all periods in one table (quarterly + YTD). Split by counting 'Total Consolidated' entries.",
+      "All figures in millions ($M)",
+      "EPS and Shares FY values must be hardcoded from 10-K, not summed from quarterly values",
+      "Q3 2023 Other,net = 0 (dash in filing). Verify by: total_other(-82) - interest(-82) = 0. The [-196, 919, -1169] parsed values are [Q3_2022, 9M_2023, 9M_2022].",
+      "Gain/loss on sales: Q1_2023=26, Q2_2023=0, Q3_2023=2, Q4_2023=-1 (FY=27). Q1-Q3_2024=0,0,2; Q4_2024=69 (FY=71). FY2025=0 with Q3=2, Q4=-2.",
+      "2023 10-Q IS tables have 'from affiliates' rows. Use consolidated total rows (not the sub-line 'from affiliates' amounts). The Q1_2024 year-ago column provides cleaner Q1_2023 data.",
+      "Adjusted EPS: FY2023 10-K has NO adj table. FY2024 10-K (table 45) has FY2024+FY2023. FY2025 10-K (table 46) has FY2025+FY2024. Quarterly adj EPS from 10-Q MD&A tables.",
+      "Filing URLs: 2024 and 2023 accession numbers differ from the simple CIK-based pattern. Always use submissions API to get correct accessionNumber for each filing.",
+      "OpIncome must be hardcoded from filing (not computed as Rev-TotOpex+Gain) because rounding in quarterly components may differ by $1-2M from the filing's direct figure."
+    ],
+    "last_extracted": "2026-04-07",
+    "last_extraction_range": "Q1 2023 to Q4 2025",
+    "verified_benchmarks": {
+      "FY2022_revenue": 24440,
+      "FY2023_revenue": 24918,
+      "FY2024_revenue": 23568,
+      "FY2025_revenue": 25533,
+      "FY2025_ni_common": 2319,
+      "FY2025_diluted_eps": 7.4,
+      "FY2025_adj_eps": 9.39,
+      "FY2025_total_assets": 57249
+    }
+  },
+  "NEM": {
+    "cik": "0001164727",
+    "name": "Newmont Corporation",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "April"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "July"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "October"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "total_revenue": "Sales",
+      "total_cogs": "Costs applicable to sales",
+      "depreciation_amortization": "Depreciation and amortization",
+      "reclamation_remediation": "Reclamation and remediation",
+      "exploration": "Exploration",
+      "advanced_projects": "Advanced projects, research and development",
+      "general_administrative": "General and administrative",
+      "impairment": "Impairment charges",
+      "gain_loss_sales": "(Gain) loss on sale of assets held for sale",
+      "other_expense": "Other expense, net",
+      "fair_value_change": "Change in fair value of investments and options",
+      "other_income": "Other income (loss), net",
+      "interest_expense": "Interest expense, net of capitalized interest",
+      "pretax_income": "Income (loss) before income and mining tax and other items",
+      "income_tax": "Income and mining tax benefit (expense)",
+      "equity_income": "Equity income (loss) of affiliates",
+      "net_income_continuing": "Net income (loss) from continuing operations",
+      "net_income_discontinued": "Net income (loss) from discontinued operations",
+      "net_income_total": "Net income (loss)",
+      "nci": "Net loss (income) attributable to noncontrolling interests",
+      "net_income_attributable": "Net income (loss) attributable to Newmont stockholders",
+      "eps_basic": "Continuing operations (under Per common share, basic section)",
+      "eps_diluted": "Continuing operations (under Per common share, diluted section)",
+      "shares_basic": "Basic (weighted average shares)",
+      "shares_diluted": "Diluted (weighted average shares)"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "trade_receivables": "Trade receivables",
+      "inventories": "Inventories",
+      "stockpiles_current": "Stockpiles and ore on leach pads (current)",
+      "current_assets": "Current assets",
+      "ppe": "Property, plant and mine development, net",
+      "investments_lt": "Investments (long-term)",
+      "stockpiles_noncurrent": "Stockpiles and ore on leach pads (non-current)",
+      "goodwill": "Goodwill",
+      "total_assets": "Total assets",
+      "accounts_payable": "Accounts payable",
+      "current_liabilities": "Current liabilities",
+      "debt_lt": "Debt (long-term)",
+      "reclamation_liabilities": "Reclamation and remediation liabilities",
+      "total_liabilities": "Total liabilities",
+      "common_stock": "Common stock",
+      "apic": "Additional paid-in capital",
+      "retained_earnings": "Retained earnings (Accumulated deficit)",
+      "nm_equity": "Newmont stockholders' equity",
+      "nci_equity": "Noncontrolling interests",
+      "total_equity": "Total equity"
+    },
+    "segment_keywords": {
+      "product": [
+        "Gold",
+        "Copper",
+        "Silver",
+        "Lead",
+        "Zinc"
+      ],
+      "geographic": [],
+      "mine_sites": [
+        "Ahafo",
+        "Brucejack",
+        "Red Chris",
+        "Pe\u00f1asquito",
+        "Merian",
+        "Cerro Negro",
+        "Yanacocha",
+        "Boddington",
+        "Tanami",
+        "Cadia",
+        "Lihir",
+        "NGM",
+        "Porcupine",
+        "Akyem"
+      ]
+    },
+    "segment_identification": {
+      "metal_breakdown": "Summary/highlights table at start of filing (table ~11)",
+      "mine_segments": "Segment table in notes (table ~24-25), contains Sales, CAS, DA, Total Assets by mine",
+      "segment_change": "Newcrest Mining acquired November 2023. Pre-Q4 2023: legacy Newmont mines only. Post-Q4 2023: added Brucejack, Red Chris, Cadia, Lihir, and others from Newcrest. Some mines divested over 2024-2025 (CC&V, Musselwhite, \u00c9l\u00e9onore, Porcupine, Akyem)."
+    },
+    "backlog": {
+      "reported": false
+    },
+    "ebitda": {
+      "reported": true,
+      "location": "Summary/highlights table at start of filing",
+      "table_markers": [
+        "Earnings before interest, taxes and depreciation and amortization",
+        "Adjusted earnings before interest"
+      ],
+      "notes": "EBITDA and Adjusted EBITDA reported in summary table, not in GAAP statements. Also reports Adjusted Net Income and Adjusted EPS."
+    },
+    "adjusted_eps": {
+      "reported": true,
+      "location": "summary_table",
+      "label": "Adjusted net income (loss) per share, diluted"
+    },
+    "parsing_notes": [
+      "Mining company - unique IS structure with CAS, Reclamation, Exploration, Advanced projects line items",
+      "Revenue broken down by metal type (Gold, Copper, Silver, Lead, Zinc) in summary table",
+      "Mine-level segment reporting by individual mines, not traditional product/geo segments",
+      "Newcrest acquisition closed Nov 2023 - major segment restructuring between Q3 2023 and Q4 2023",
+      "Pre-acquisition (2022-Q3 2023): ~$2.5-3B/quarter revenue (legacy Newmont only)",
+      "Post-acquisition (Q4 2023+): ~$4-6.8B/quarter revenue (Newmont + Newcrest)",
+      "FY2023 and FY2022 were net loss years due to large impairment and reclamation charges",
+      "EPS labels appear as 'Continuing operations' after share count rows - duplicate label issue requires ordered list extraction",
+      "Substring 'per' appears in 'operations' - must use 'per common'/'per share' checks not just 'per'",
+      "NCI can be significant (e.g., $933M in FY2021) due to joint venture mining operations",
+      "10-K has 'Impairment charges' line that doesn't appear in most 10-Qs",
+      "FY2022 10-K has 'Gain on asset and investment sales, net' instead of '(Gain) loss on sale of assets held for sale'",
+      "Some IS line items (FVChg, GainLoss, Impairment) are 0 in many quarters and show as blank",
+      "Negative values in SEC filing HTML split across cells - V2 parser with regex needed for correct extraction"
+    ],
+    "last_extracted": "2026-03-28",
+    "verified_benchmarks": {
+      "FY2025_sales": 22669,
+      "FY2024_sales": 18682,
+      "FY2023_sales": 11812,
+      "FY2022_sales": 11915,
+      "FY2025_ni_attr": 7085,
+      "FY2024_ni_attr": 3348,
+      "FY2025_total_assets": 57121,
+      "Q1_2025_sales": 5010
+    }
+  },
+  "FCX": {
+    "cik": "0000831259",
+    "name": "Freeport-McMoRan Inc.",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "November"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "total_revenue": "Revenues",
+      "production_delivery": "Production and delivery",
+      "dda": "Depreciation, depletion and amortization",
+      "total_cogs": "Total cost of sales",
+      "sga": "Selling, general and administrative expenses",
+      "exploration": "Mining exploration and research expenses",
+      "environmental": "Environmental obligations and shutdown costs",
+      "gain_on_sales": "Gain on sales of assets",
+      "total_expenses": "Total costs and expenses",
+      "operating_income": "Operating income",
+      "interest_expense": "Interest expense, net",
+      "other_income": "Other income, net",
+      "pretax_income": "Income before income taxes and equity in affiliated companies' net earnings",
+      "income_tax": "Provision for income taxes",
+      "equity_affiliates": "Equity in affiliated companies' net earnings (losses)",
+      "net_income": "Net income",
+      "nci": "Net income attributable to noncontrolling interests",
+      "net_income_common": "Net income attributable to common stockholders",
+      "eps_basic": "Basic",
+      "eps_diluted": "Diluted",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted",
+      "dividends_per_share": "Dividends declared per share of common stock"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "restricted_cash": "Restricted cash and cash equivalents",
+      "accounts_receivable": "Trade accounts receivable",
+      "vat_receivables": "Value added and other tax receivables",
+      "inventory_product": "Product",
+      "inventory_materials": "Materials and supplies, net",
+      "inventory_mill_leach": "Mill and leach stockpiles",
+      "other_current_assets": "Other current assets",
+      "total_current_assets": "Total current assets",
+      "ppe": "Property, plant, equipment and mine development costs, net",
+      "lt_mill_leach": "Long-term mill and leach stockpiles",
+      "other_assets": "Other assets",
+      "total_assets": "Total assets",
+      "accounts_payable": "Accounts payable and accrued liabilities",
+      "accrued_income_taxes": "Accrued income taxes",
+      "current_debt": "Current portion of debt",
+      "dividends_payable": "Dividends payable",
+      "total_current_liabilities": "Total current liabilities",
+      "lt_debt": "Long-term debt, less current portion",
+      "deferred_income_taxes": "Deferred income taxes",
+      "other_liabilities": "Other liabilities",
+      "total_liabilities": "Total liabilities",
+      "common_stock": "Common stock",
+      "apic": "Capital in excess of par value",
+      "retained_earnings": "Retained earnings (accumulated deficit)",
+      "aoci": "Accumulated other comprehensive loss",
+      "treasury_stock": "Common stock held in treasury",
+      "total_stockholders_equity": "Total stockholders' equity",
+      "nci": "Noncontrolling interests",
+      "total_equity": "Total equity",
+      "total_liabilities_equity": "Total liabilities and equity"
+    },
+    "segment_keywords": {
+      "commodity": [
+        "Copper Concentrate",
+        "Copper Cathode",
+        "Copper Rod",
+        "Purchased copper",
+        "Gold",
+        "Molybdenum",
+        "Silver and other"
+      ],
+      "adjustments": [
+        "PTFI export duties",
+        "Royalty expense",
+        "Treatment charges"
+      ],
+      "other": [
+        "Revenues from contracts with customers",
+        "Embedded derivatives",
+        "Total consolidated revenues"
+      ]
+    },
+    "segment_identification": {
+      "commodity_table_markers": [
+        "Concentrate",
+        "Cathode",
+        "Gold",
+        "Molybdenum",
+        "Total consolidated revenues"
+      ],
+      "note": "FCX reports revenue by commodity with adjustments (export duties, royalty, treatment charges) and embedded derivatives. No geographic segment revenue breakdown."
+    },
+    "backlog": {
+      "reported": false
+    },
+    "ebitda": {
+      "reported": false,
+      "note": "FCX does not report EBITDA reconciliation in filings. DD&A is already broken out in the IS within cost of sales."
+    },
+    "adjusted_eps": {
+      "reported": false,
+      "note": "FCX does not report adjusted/non-GAAP EPS."
+    },
+    "parsing_notes": [
+      "IS sign convention: Tax, NCI, and Interest expense reported in parens (negative) in SEC filings. Flip sign for display.",
+      "Environmental obligations line can be zero/dash in some quarters. Handle as 0.",
+      "Gain on sales of assets is usually zero; appears as negative (parens) when there is a gain reducing total costs.",
+      "Equity in affiliated companies can be positive (earnings) or negative (losses).",
+      "BS: Restricted cash not separately reported in Q1-Q2 2023 (combined with other items). Available from Q3 2023 onwards.",
+      "BS: VAT receivables not separately reported until Q3 2024. Available from Q3 2024 onwards.",
+      "BS: Mill and leach stockpiles appears twice - current and long-term. Track by occurrence order.",
+      "Revenue segments: Export duties for Q2 2023 was positive (credit/reversal). Unusual but valid.",
+      "Revenue segments: Embedded derivatives can be large positive or negative - represents provisional copper pricing adjustments.",
+      "NCI is significant (~$10-12B) due to PT Freeport Indonesia (PT-FI) minority interest."
+    ],
+    "last_extracted": "2026-03-28",
+    "verified_benchmarks": {
+      "FY2023_revenue": 22855,
+      "FY2024_revenue": 25455,
+      "FY2025_revenue": 25915,
+      "FY2023_ni_common": 1848,
+      "FY2024_ni_common": 1889,
+      "FY2025_ni_common": 2204
+    }
+  },
+  "VST": {
+    "cik": "0001692819",
+    "name": "Vistra Corp.",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "May"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "August"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "November"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~February"
+      }
+    },
+    "is_labels": {
+      "total_revenue": "Operating revenues",
+      "fuel_costs": "Fuel, purchased power costs, and delivery fees",
+      "operating_costs": "Operating costs",
+      "da": "Depreciation and amortization",
+      "sga": "Selling, general, and administrative expenses",
+      "impairment": "Impairment of long-lived assets",
+      "operating_income": "Operating income (loss)",
+      "other_income": "Other income, net",
+      "other_deductions": "Other deductions",
+      "interest_expense": "Interest expense and related charges",
+      "tra": "Impacts of Tax Receivable Agreement",
+      "pretax_income": "Net income (loss) before income taxes",
+      "income_tax": "Income tax (expense) benefit",
+      "net_income": "Net income (loss)",
+      "nci": "Net (income) loss attributable to noncontrolling interest and redeemable noncontrolling interest",
+      "net_income_vistra": "Net income (loss) attributable to Vistra",
+      "preferred_dividends": "Cumulative dividends attributable to preferred stock",
+      "net_income_common": "Net income (loss) attributable to Vistra common stock",
+      "eps_basic": "Basic",
+      "eps_diluted": "Diluted",
+      "shares_basic": "Basic",
+      "shares_diluted": "Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "total_current_assets": "Total current assets",
+      "ppe": "Property, plant and equipment \u2014 net",
+      "goodwill": "Goodwill",
+      "intangibles": "Identifiable intangible assets \u2014 net",
+      "total_assets": "Total assets",
+      "total_current_liabilities": "Total current liabilities",
+      "lt_debt": "Long-term debt, less amounts due currently",
+      "total_liabilities": "Total liabilities",
+      "redeemable_nci": "Redeemable noncontrolling interest",
+      "stockholders_equity": "Stockholders' equity",
+      "total_equity": "Total equity",
+      "total_liabilities_equity": "Total liabilities, redeemable noncontrolling interest and equity"
+    },
+    "segment_keywords": {
+      "product": [
+        "Retail",
+        "Texas",
+        "East",
+        "West",
+        "Asset Closure"
+      ],
+      "geographic": []
+    },
+    "segment_identification": {
+      "table_markers": [
+        "Retail",
+        "Texas",
+        "East",
+        "Adjusted EBITDA",
+        "Operating revenues"
+      ],
+      "segment_change": "Sunset segment existed in 2024 Q filings but merged into Asset Closure by FY2024 10-K. Segment allocations restated between filings (2024 vs 2025 structure).",
+      "notes": "Segment tables in 10-Q include full P&L by segment plus EBITDA reconciliation. 2023 Q filings use separate tables per segment (different format from 2024+)."
+    },
+    "backlog": {
+      "reported": false
+    },
+    "ebitda": {
+      "reported": true,
+      "location": "Segment disclosure tables in 10-Q/10-K",
+      "table_markers": [
+        "EBITDA before Adjustments",
+        "Adjusted EBITDA",
+        "Operating revenues",
+        "Retail",
+        "Texas"
+      ],
+      "adjusted_items": [
+        "Unrealized commodity hedging gains/losses",
+        "Purchase accounting impacts",
+        "Tax Receivable Agreement impacts",
+        "Non-cash compensation",
+        "Transition and merger expenses",
+        "Decommissioning activities",
+        "Impairment",
+        "ERP implementation"
+      ],
+      "notes": "EBITDA reconciliation is part of the segment table, not a standalone table. 10-K splits the segment P&L table and adjustment table into separate HTML tables."
+    },
+    "adjusted_eps": {
+      "reported": false,
+      "notes": "Vistra does not report a standard Adjusted EPS. Key non-GAAP metric is Adjusted EBITDA."
+    },
+    "parsing_notes": [
+      "FY2024 10-K has separate 'Other income' and 'Other deductions' lines; FY2025 10-K combines them as 'Other income, net'; 10-Q filings use 'Other income (deductions), net'",
+      "Impairment line has sparse values across 10-K columns (\u2014 for zero); parser must handle missing columns when extracting",
+      "Q3 2024 and earlier have 'Redeemable noncontrolling interest' as mezzanine equity between Total Liabilities and Total Equity; include in TotalLiab for BS balance",
+      "NCI line is an adjustment: negative means NCI earned income (subtract from NI), positive means NCI had loss (add to NI)",
+      "BeautifulSoup cannot find segment tables in VST filings; use Chrome MCP JavaScript extraction instead for segment/EBITDA data",
+      "2023 Q filings have different segment table format (separate tables per segment, Favorable/Unfavorable Change format)",
+      "Sunset segment existed in 2024 Q filings; revenue=0 but had EBITDA. Merged into Asset Closure in 10-K annual restatement",
+      "Segment allocations differ between 2024 and 2025 restatements (same totals, different internal allocation to Texas/East/West/AC)"
+    ],
+    "last_extracted": "2026-03-28",
+    "verified_benchmarks": {
+      "FY2023_revenue": 14779,
+      "FY2024_revenue": 17224,
+      "FY2025_revenue": 17738,
+      "FY2023_ni_common": 1343,
+      "FY2024_ni_common": 2467,
+      "FY2025_ni_common": 752,
+      "FY2025_adj_ebitda": 5838
+    }
+  },
+  "TSLA": {
+    "cik": "0001318605",
+    "name": "Tesla, Inc.",
+    "fiscal_year_end_month": 12,
+    "fiscal_year_end_label": "December",
+    "q4_reporting": "derive_from_annual",
+    "units": "millions",
+    "quarter_map": {
+      "Q1": {
+        "months": "Jan-Mar",
+        "typical_report_month": "April"
+      },
+      "Q2": {
+        "months": "Apr-Jun",
+        "typical_report_month": "July"
+      },
+      "Q3": {
+        "months": "Jul-Sep",
+        "typical_report_month": "October"
+      },
+      "Q4": {
+        "months": "Oct-Dec",
+        "note": "Derived from FY annual minus Q1-Q3; 10-K filed ~January/February"
+      }
+    },
+    "is_labels": {
+      "automotive_sales": "Automotive sales",
+      "automotive_reg_credits": "Automotive regulatory credits",
+      "automotive_leasing": "Automotive leasing",
+      "total_automotive_revenues": "Total automotive revenues",
+      "energy_revenue": "Energy generation and storage",
+      "services_revenue": "Services and other",
+      "total_revenue": "Total revenues",
+      "automotive_cogs": "Automotive sales",
+      "automotive_leasing_cogs": "Automotive leasing",
+      "total_automotive_cogs": "Total automotive cost of revenues",
+      "energy_cogs": "Energy generation and storage",
+      "services_cogs": "Services and other",
+      "total_cogs": "Total cost of revenues",
+      "gross_profit": "Gross profit",
+      "rd": "Research and development",
+      "sga": "Selling, general and administrative",
+      "restructuring": "Restructuring and other",
+      "total_opex": "Total operating expenses",
+      "operating_income": "Income from operations",
+      "interest_income": "Interest income",
+      "interest_expense": "Interest expense",
+      "other_income": "Other (expense) income, net",
+      "pretax_income": "Income before income taxes",
+      "income_tax": "Provision for income taxes",
+      "net_income": "Net income",
+      "nci": "NCI and redeemable NCI in subsidiaries",
+      "net_income_attr": "Net income attributable to common stockholders",
+      "eps_basic": "Basic EPS",
+      "eps_diluted": "Diluted EPS",
+      "shares_basic": "Weighted avg shares - Basic",
+      "shares_diluted": "Weighted avg shares - Diluted"
+    },
+    "bs_labels": {
+      "cash": "Cash and cash equivalents",
+      "st_investments": "Short-term investments",
+      "accounts_receivable": "Accounts receivable, net",
+      "inventory": "Inventory",
+      "prepaid": "Prepaid expenses and other current assets",
+      "total_current_assets": "Total current assets",
+      "lease_vehicles": "Operating lease vehicles, net",
+      "solar_systems": "Solar energy systems, net",
+      "ppe": "Property, plant and equipment, net",
+      "rou_assets": "Operating lease right-of-use assets",
+      "digital_assets": "Digital assets, net",
+      "intangibles": "Intangible assets, net",
+      "goodwill": "Goodwill",
+      "other_noncurrent": "Other non-current assets",
+      "total_assets": "Total assets",
+      "accounts_payable": "Accounts payable",
+      "accrued_liabilities": "Accrued liabilities and other",
+      "deferred_revenue_current": "Deferred revenue",
+      "customer_deposits": "Customer deposits",
+      "current_debt": "Current portion of debt and finance leases",
+      "total_current_liabilities": "Total current liabilities",
+      "lt_debt": "Debt and finance leases, net of current portion",
+      "deferred_revenue_lt": "Deferred revenue, net of current portion",
+      "other_lt_liabilities": "Other long-term liabilities",
+      "total_liabilities": "Total liabilities",
+      "redeemable_nci": "Redeemable noncontrolling interests in subsidiaries",
+      "common_stock": "Common stock",
+      "apic": "Additional paid-in capital",
+      "aoci": "Accumulated other comprehensive income (loss)",
+      "retained_earnings": "Retained earnings",
+      "total_stockholders_equity": "Total stockholders equity",
+      "nci_equity": "Noncontrolling interests in subsidiaries",
+      "total_equity": "Total equity",
+      "total_liabilities_equity": "Total liabilities and equity"
+    },
+    "segment_keywords": {
+      "product": [
+        "Automotive",
+        "Energy generation and storage",
+        "Services and other"
+      ],
+      "geographic": [
+        "United States",
+        "China",
+        "Other international"
+      ]
+    },
+    "segment_identification": {
+      "product_markers": [
+        "Automotive",
+        "Energy generation",
+        "Services and other"
+      ],
+      "geographic_markers": [
+        "United States",
+        "China",
+        "Other international"
+      ]
+    },
+    "backlog": {
+      "reported": false
+    },
+    "ebitda": {
+      "reported": false,
+      "notes": "Tesla does not formally report EBITDA in MD&A. Valued on P/E basis."
+    },
+    "adjusted_eps": {
+      "reported": false,
+      "notes": "Tesla does not report non-GAAP adjusted EPS. GAAP EPS used for valuation."
+    },
+    "sparse_items": [
+      "restructuring"
+    ],
+    "parsing_notes": [
+      "Q4 2023 tax provision was -5752 (large deferred tax benefit)",
+      "Q4 shares derived as FY-Q1-Q2-Q3 produce negative values; EPS and shares are FY-hardcoded, not derived",
+      "Restructuring and other is sporadic/sparse",
+      "Other income/expense is volatile (includes Bitcoin gains/losses, FX, etc.)"
+    ],
+    "last_extracted": "2026-04-07",
+    "verified_benchmarks": {
+      "FY2023_total_revenue": 96773,
+      "FY2024_total_revenue": 97690,
+      "FY2025_total_revenue": 94827
+    }
+  }
+}
