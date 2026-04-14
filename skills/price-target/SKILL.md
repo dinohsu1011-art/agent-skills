@@ -94,33 +94,79 @@ Row 3: "All figures in thousands ($000s) except share price, EPS, and multiples"
 Row 4: (blank separator)
 ```
 
-### Section 2: Price Target Summary (Rows 5-12)
+### Section 2: Key Forecast Metrics Table (Rows 5-18)
+
+This table is the single source of truth for all valuation inputs. Every formula in the build-up, sensitivity table, and scenarios references cells here — NOT directly from the Income Statement. This makes it easy to see what you're valuing and to override individual cells if needed.
+
+Two data columns: **FY+1** and **FY+2**.
+
+**EV/EBITDA mode:**
+
+```
+Row 5:  "KEY FORECAST METRICS" [bold, section header fill #D9E1F2]
+Row 6:  Headers: "" | "FY+1" | "FY+2"  [bold, blue fill #D9E1F2]
+Row 7:  "Revenue"                | ='Income Statement'!{fy1_col}{rev_row}   | ='Income Statement'!{fy2_col}{rev_row}
+Row 8:  "EBITDA"                 | ='Income Statement'!{fy1_col}{ebitda_row} | ='Income Statement'!{fy2_col}{ebitda_row}
+Row 9:  "Adj. EBITDA"            | ='Income Statement'!{fy1_col}{adj_ebitda_row} | ='Income Statement'!{fy2_col}{adj_ebitda_row}  [bold, primary valuation metric]
+Row 10: "EBITDA Margin"          | =B8/B7    | =C8/C7   [0.0%]
+Row 11: "Adj. EBITDA Margin"     | =B9/B7    | =C9/C7   [0.0%]
+Row 12: (blank)
+Row 13: "Net Income (attr.)"     | ='Income Statement'!{fy1_col}{ni_row}    | ='Income Statement'!{fy2_col}{ni_row}
+Row 14: "Diluted EPS"            | ='Income Statement'!{fy1_col}{eps_row}   | ='Income Statement'!{fy2_col}{eps_row}   [$#,##0.00]
+Row 15: "Net Margin"             | =B13/B7   | =C13/C7  [0.0%]
+Row 16: (blank)
+Row 17: "Diluted Shares"         | ='Income Statement'!{fy1_col}{shares_row} | ='Income Statement'!{fy2_col}{shares_row}
+Row 18: (blank separator)
+```
+
+**P/E mode:**
+
+```
+Row 5:  "KEY FORECAST METRICS" [bold, section header fill #D9E1F2]
+Row 6:  Headers: "" | "FY+1" | "FY+2"  [bold, blue fill #D9E1F2]
+Row 7:  "Revenue"                | ='Income Statement'!{fy1_col}{rev_row}   | ='Income Statement'!{fy2_col}{rev_row}
+Row 8:  "Net Income (attr.)"     | ='Income Statement'!{fy1_col}{ni_row}    | ='Income Statement'!{fy2_col}{ni_row}
+Row 9:  "GAAP Diluted EPS"       | ='Income Statement'!{fy1_col}{eps_row}   | ='Income Statement'!{fy2_col}{eps_row}   [$#,##0.00]
+Row 10: "Adj. Diluted EPS"       | ='Income Statement'!{fy1_col}{adj_eps_row} | ='Income Statement'!{fy2_col}{adj_eps_row}  [$#,##0.00, bold, primary valuation metric — omit row if no Adjusted EPS exists]
+Row 11: "Net Margin"             | =B8/B7    | =C8/C7   [0.0%]
+Row 12: (blank)
+Row 13: "Diluted Shares"         | ='Income Statement'!{fy1_col}{shares_row} | ='Income Statement'!{fy2_col}{shares_row}
+Row 14: (blank separator)
+```
+
+**The primary valuation metric row** (Adj. EBITDA in EV/EBITDA mode; Adj. Diluted EPS or GAAP EPS in P/E mode) should have a light yellow fill and bold font so it's visually clear what the build-up is keying off. Add a cell comment: "This cell is the input to the valuation build-up below."
+
+**All downstream formulas reference this table.** Example: if Row 9 Col B is Adj. EBITDA FY+1, the build-up uses `=B9` not `='Income Statement'!Z15`.
+
+---
+
+### Section 3: Price Target Summary (Rows 20-28)
 
 This is the headline output -- user sees the answer immediately.
 
 ```
-Row 5:  "PRICE TARGET SUMMARY" [bold, section header fill #D9E1F2]
-Row 6:  "Current Share Price"          | {user_input}     [yellow fill, $#,##0.00, EDITABLE]
-Row 7:  "Target Multiple"              | {user_input}     [yellow fill, 0.0x, EDITABLE]
-Row 8:  (blank)
-Row 9:  "Implied Share Price"          | {formula}        [bold, green fill #E2EFDA, $#,##0.00, 16pt font]
-Row 10: "Upside / (Downside)"          | {formula}        [bold, conditional color, +0.0%;-0.0%]
-Row 11: "Upside / (Downside) $"        | {formula}        [bold, $#,##0.00]
-Row 12: (blank, bottom border on row 11)
+Row 20: "PRICE TARGET SUMMARY" [bold, section header fill #D9E1F2]
+Row 21: "Current Share Price"          | {user_input}     [yellow fill, $#,##0.00, EDITABLE]
+Row 22: "Target Multiple"              | {user_input}     [yellow fill, 0.0x, EDITABLE]
+Row 23: (blank)
+Row 24: "Implied Share Price"          | {formula}        [bold, green fill #E2EFDA, $#,##0.00, 16pt font]
+Row 25: "Upside / (Downside)"          | {formula}        [bold, conditional color, +0.0%;-0.0%]
+Row 26: "Upside / (Downside) $"        | {formula}        [bold, $#,##0.00]
+Row 27: (blank, bottom border on row 26)
 ```
 
-**Formulas:**
+**Formulas — reference the metrics table, not IS directly:**
 
-EV/EBITDA mode:
+EV/EBITDA mode (B9 = FY+1 Adj. EBITDA from metrics table; debt/cash from BS; shares from metrics table):
 ```
-Implied Price = (Target_Multiple * FY+1_Adj_EBITDA - Total_Debt + Cash - NCI) / Diluted_Shares
+Implied Price = (Target_Multiple * B9 - Total_Debt + Cash - NCI) / B17
 Upside % = (Implied_Price / Current_Price) - 1
 Upside $ = Implied_Price - Current_Price
 ```
 
-P/E mode (use Adjusted EPS row if available, else GAAP EPS):
+P/E mode (B10 = FY+1 Adj. EPS from metrics table, or B9 if no Adjusted row):
 ```
-Implied Price = Target_Multiple * FY+1_Adjusted_EPS  (or FY+1_EPS if no Adjusted row)
+Implied Price = Target_Multiple * B10
 Upside % = (Implied_Price / Current_Price) - 1
 Upside $ = Implied_Price - Current_Price
 ```
@@ -129,112 +175,109 @@ Upside $ = Implied_Price - Current_Price
 - Positive (upside): green font (#008000)
 - Negative (downside): red font (#FF0000)
 
-### Section 3: Valuation Build-Up (Rows 14-28)
+### Section 4: Valuation Build-Up (Rows 29-43)
 
-Show the full calculation so the user can audit every step.
+Show the full calculation so the user can audit every step. **All metric references point to the Key Forecast Metrics table above.**
 
 **EV/EBITDA mode:**
 
 ```
-Row 14: "VALUATION BUILD-UP" [bold, section header fill #D9E1F2]
-Row 15: (blank)
-Row 16: "Earnings Metric"
-Row 17: "FY+1 Adj. EBITDA"           | ='Income Statement'!{fy1_col}{adj_ebitda_row}  [#,##0]
-Row 18: "Target EV/EBITDA Multiple"   | =B7                                            [0.0x, yellow]
-Row 19: "Implied Enterprise Value"    | =B17*B18                                       [#,##0, bold, bottom border]
-Row 20: (blank)
-Row 21: "Bridge to Equity"
-Row 22: "(-) Total Debt"             | ='Balance Sheet'!{last_q_col}{curr_debt_row}+'Balance Sheet'!{last_q_col}{lt_debt_row}  [#,##0]
-Row 23: "(+) Cash & Equivalents"     | ='Balance Sheet'!{last_q_col}{cash_row}         [#,##0]
-Row 24: "(-) Non-Controlling Interest"| ='Balance Sheet'!{last_q_col}{nci_row}          [#,##0]
-Row 25: "Implied Equity Value"        | =B19-B22+B23-B24                               [#,##0, bold, bottom border]
-Row 26: (blank)
-Row 27: "Diluted Shares Outstanding"  | ='Income Statement'!{fy2_col}{shares_row}      [#,##0]
-Row 28: "Implied Share Price"         | =B25/B27                                        [$#,##0.00, bold, 14pt, green fill]
+Row 29: "VALUATION BUILD-UP" [bold, section header fill #D9E1F2]
+Row 30: (blank)
+Row 31: "Earnings Metric"
+Row 32: "FY+1 Adj. EBITDA"           | =B9   [reference to metrics table, #,##0, bold]
+Row 33: "Target EV/EBITDA Multiple"   | =B22  [reference to Target Multiple input, 0.0x]
+Row 34: "Implied Enterprise Value"    | =B32*B33  [#,##0, bold, bottom border]
+Row 35: (blank)
+Row 36: "Bridge to Equity"
+Row 37: "(-) Total Debt"             | ='Balance Sheet'!{last_q_col}{curr_debt_row}+'Balance Sheet'!{last_q_col}{lt_debt_row}  [#,##0]
+Row 38: "(+) Cash & Equivalents"     | ='Balance Sheet'!{last_q_col}{cash_row}  [#,##0]
+Row 39: "(-) Non-Controlling Interest"| ='Balance Sheet'!{last_q_col}{nci_row}  [#,##0]
+Row 40: "Implied Equity Value"        | =B34-B37+B38-B39  [#,##0, bold, bottom border]
+Row 41: (blank)
+Row 42: "Diluted Shares Outstanding"  | =B17  [reference to metrics table, #,##0]
+Row 43: "Implied Share Price"         | =B40/B42  [$#,##0.00, bold, 14pt, green fill]
 ```
 
-Row 28 should equal Row 9 (cross-check).
+Row 43 should equal Row 24 (cross-check).
 
 **P/E mode (simpler):**
 
 ```
-Row 14: "VALUATION BUILD-UP" [bold, section header fill #D9E1F2]
-Row 15: (blank)
-Row 16: "Earnings Metric"
-Row 17: "FY+1 Adj. Diluted EPS"      | ='Income Statement'!{fy1_col}{adj_eps_row}      [$#,##0.00]
-Row 18: "Target P/E Multiple"         | =B7                                             [0.0x, yellow]
-Row 19: "Implied Share Price"         | =B17*B18                                        [$#,##0.00, bold, 14pt, green fill]
+Row 29: "VALUATION BUILD-UP" [bold, section header fill #D9E1F2]
+Row 30: (blank)
+Row 31: "Earnings Metric"
+Row 32: "FY+1 Adj. Diluted EPS"      | =B10  [reference to metrics table, $#,##0.00, bold]
+Row 33: "Target P/E Multiple"         | =B22  [reference to Target Multiple input, 0.0x]
+Row 34: "Implied Share Price"         | =B32*B33  [$#,##0.00, bold, 14pt, green fill]
 ```
 
-**Row 17 EPS source:** Use the Adjusted Diluted EPS row if it exists (search labels: "Adjusted Diluted EPS", "Adj. Diluted EPS", "Non-GAAP Diluted EPS"). If no Adjusted row exists, fall back to GAAP Diluted EPS and label as "FY+1 Diluted EPS".
+Row 34 should equal Row 24 (cross-check).
 
-### Section 4: Bull / Base / Bear Scenarios (Rows 30-38)
+**Row 32 EPS source:** Reference the Adj. Diluted EPS row from the metrics table if it exists. If not, reference the GAAP EPS row and label as "FY+1 Diluted EPS".
+
+### Section 5: Bull / Base / Bear Scenarios (Rows 45-52)
 
 ```
-Row 30: "SCENARIO ANALYSIS" [bold, section header fill #D9E1F2]
-Row 31: (blank)
-Row 32: Headers: "" | "Multiple" | "Implied Price" | "Upside/Downside"
-Row 33: "Bull Case"   | {target+3x}  | {formula}  | {formula}   [green background #E2EFDA]
-Row 34: "Base Case"   | =B7          | =B9        | =B10        [white background]
-Row 35: "Bear Case"   | {target-3x}  | {formula}  | {formula}   [red background #FCE4EC]
-Row 36: (blank, bottom border on row 35)
+Row 45: "SCENARIO ANALYSIS" [bold, section header fill #D9E1F2]
+Row 46: (blank)
+Row 47: Headers: "" | "Multiple" | "Implied Price" | "Upside/Downside"
+Row 48: "Bull Case"   | {target+3x}  | {formula}  | {formula}   [green background #E2EFDA]
+Row 49: "Base Case"   | =B22         | =B24       | =B25        [white background]
+Row 50: "Bear Case"   | {target-3x}  | {formula}  | {formula}   [red background #FCE4EC]
+Row 51: (blank, bottom border on row 50)
 ```
 
-Bull and Bear multiples should be editable (yellow fill). The implied price formulas mirror the build-up logic but use the scenario multiple instead of B7.
+Bull and Bear multiples should be editable (yellow fill). The implied price formulas mirror the build-up logic but reference the metrics table.
 
-EV/EBITDA: `=(scenario_mult * B17 - B22 + B23 - B24) / B27`
-P/E: `=scenario_mult * B17`
+EV/EBITDA: `=(scenario_mult * B9 - B37 + B38 - B39) / B17`
+P/E: `=scenario_mult * B10` (or `B9` if no Adjusted EPS row)
 
-### Section 5: Sensitivity Table (Rows 38-48)
+### Section 6: Sensitivity Table (Rows 53-63)
 
 A 2D sensitivity matrix showing implied price across:
 - **Rows**: Different multiples (e.g., 8x through 30x in 2x increments for EV/EBITDA, or 15x through 35x for P/E)
 - **Columns**: Different FY+1 EBITDA or EPS estimates (e.g., -10%, -5%, base, +5%, +10% of the forecast value)
 
 ```
-Row 38: "SENSITIVITY TABLE: Implied Share Price" [bold, section header fill #D9E1F2]
-Row 39: "Multiple \ EBITDA (or Adj. EPS)"  | -10%  | -5%   | Base     | +5%      | +10%
-Row 40: {mult_1}x            | {formula}| {formula}| {formula}| {formula}| {formula}
-Row 41: {mult_2}x            | ...
+Row 53: "SENSITIVITY TABLE: Implied Share Price" [bold, section header fill #D9E1F2]
+Row 54: "Multiple \ EBITDA (or Adj. EPS)"  | -10%  | -5%   | Base  | +5%   | +10%
+Row 55: {mult_1}x  | {formula} | {formula} | {formula} | {formula} | {formula}
 ...
-Row 48: {mult_9}x            | ...
+Row 63: {mult_9}x  | ...
 ```
 
-**Column headers (Row 39):**
-- Column B: `=B17*0.90` (label: "-10%")
-- Column C: `=B17*0.95` (label: "-5%")
-- Column D: `=B17` (label: "Base")
-- Column E: `=B17*1.05` (label: "+5%")
-- Column F: `=B17*1.10` (label: "+10%")
+**Column headers (Row 54) — reference the metrics table primary metric cell:**
 
-For P/E mode, replace EBITDA references with Adjusted EPS (or GAAP EPS if no Adjusted row exists).
+EV/EBITDA (B9 = FY+1 Adj. EBITDA from metrics table):
+- Col B: `=B9*0.90` (label: "-10%")
+- Col C: `=B9*0.95` (label: "-5%")
+- Col D: `=B9`      (label: "Base")
+- Col E: `=B9*1.05` (label: "+5%")
+- Col F: `=B9*1.10` (label: "+10%")
+
+P/E (B10 = FY+1 Adj. EPS from metrics table, or B9 if no Adjusted row):
+- Col B: `=B10*0.90`, Col C: `=B10*0.95`, Col D: `=B10`, Col E: `=B10*1.05`, Col F: `=B10*1.10`
 
 **Cell formulas:**
 
-EV/EBITDA: `=({row_multiple}*{col_ebitda}-B22+B23-B24)/B27`
+EV/EBITDA: `=({row_multiple}*{col_ebitda} - B37 + B38 - B39) / B17`
 P/E: `={row_multiple}*{col_eps}`
 
-**Conditional formatting:** Highlight the cell closest to the current share price (or shade cells green where implied > current, red where implied < current).
+**Conditional formatting:** Shade cells green where implied price > current share price, red where implied < current.
 
 Format all cells as `$#,##0.00`.
 
-### Section 6: Supporting Data (Rows 50-58)
-
-Reference data pulled from other sheets for transparency.
+### Section 7: Cross-Check (Rows 65-68)
 
 ```
-Row 50: "SUPPORTING DATA" [bold, section header fill #D9E1F2]
-Row 51: (blank)
-Row 52: "Revenue (FY+1)"              | ='Income Statement'!{fy1_col}{rev_row}
-Row 53: "Net Income (FY+1)"           | ='Income Statement'!{fy1_col}{ni_row}
-Row 54: "EBITDA Margin (FY+1)"        | =B17/B52   [if EV/EBITDA mode]
-Row 55: "Net Margin (FY+1)"           | =B53/B52
-Row 56: (blank)
-Row 57: "Implied P/E (cross-check)"   | =B9/{fy1_eps}  [if EV/EBITDA mode, shows what P/E the target implies]
-Row 58: "Implied EV/EBITDA (cross)"   | (B9*B27+B22-B23+B24)/B17  [if P/E mode, shows what EV/EBITDA the target implies]
+Row 65: "CROSS-CHECK" [bold, section header fill #D9E1F2]
+Row 66: "Implied P/E at Target Price"        | =B24/B14   [if EV/EBITDA mode — shows what P/E the target implies; B14=FY+1 EPS from metrics table]
+Row 67: "Implied EV/EBITDA at Target Price"  | =(B24*B17+B37-B38+B39)/B9  [if P/E mode — shows what EV/EBITDA the target implies]
+Row 68: (blank)
 ```
 
-This cross-check lets the user see: "If I'm paying 20x EBITDA, what P/E does that imply?" and vice versa.
+This lets the user see: "If I'm paying 20x EBITDA, what P/E does that imply?" and vice versa. Only show the relevant cross-check row for the mode in use.
 
 ---
 
@@ -307,13 +350,16 @@ Always add the cross-check (Section 6) showing the implied alternative multiple 
 
 After building, verify:
 
-- Row 9 (summary implied price) equals Row 28 (build-up implied price) -- they must match
-- Changing the yellow "Target Multiple" cell cascades through all formulas
+- Summary implied price (Section 3) equals the build-up implied price (Section 4) — they must match
+- Key Forecast Metrics table (Section 2) shows correct FY+1 and FY+2 values pulled from IS
+- The primary valuation metric row (Adj. EBITDA or Adj. EPS) has yellow fill and a cell comment
+- Changing the yellow "Target Multiple" cell cascades through build-up, scenarios, and sensitivity table
 - Changing the yellow "Current Share Price" cell updates upside/downside
+- Build-up references the metrics table cells, not IS directly — verify no `='Income Statement'!` references in the build-up rows
 - Bull/Base/Bear implied prices are ordered correctly (Bull > Base > Bear)
-- Sensitivity table center cell matches the base case implied price
-- Cross-check multiple (Section 6) is in a reasonable range for the sector
-- All IS/BS cell references resolve (no #REF! errors)
+- Sensitivity table center column header equals the metrics table primary metric cell
+- Cross-check row (Section 7) is in a reasonable range for the sector
+- All IS/BS cell references in the metrics table resolve (no #REF! errors)
 - Units are consistent (if IS is in $000s, equity value and shares must also be in $000s)
 
 ---
